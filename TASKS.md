@@ -89,7 +89,7 @@ Evidence required: source metadata, sample/manifest checksums, timestamps/covera
 
 Status: READY.
 Priority: P2.
-Reason: README references missing `optimize_lgbm_optuna.py`/`.python-version`; current optimizer name differs. Deployment refit config points to original `preopen_research_20261011/evaluated_holdout_manifest.json`, absent locally, whereas completed retry/correction records are elsewhere. Most data/models/caches are ignored and requirements are unpinned.
+Reason: Deployment refit config points to original `preopen_research_20261011/evaluated_holdout_manifest.json`, recorded as absent in the 2026-10-25 audit, whereas completed retry/correction records are elsewhere. Most data/models/caches are ignored and requirements are unpinned. The README optimizer, analysis commands, and interpreter notes were corrected under T0023.
 Depends on: audit registers and D0001/D0007; no refit execution authorized.
 Acceptance criteria: document correct commands/interpreter/dependency prerequisites and intended refit lineage without substituting bundles silently; identify all required local artifacts and how to restore them within data/authorization constraints. Distinguish a read-only reproducibility check from running training or refit.
 Evidence required: verified links/entrypoints, manifest compatibility and model/config identity review, documented missing assets; clean-clone/cross-platform status remains NOT_VERIFIED_IN_THIS_AUDIT until actually tested. Do not close by installing a different GPU stack or replacing the user's environment.
@@ -339,3 +339,9 @@ Priority: P2.
 Scope: D0030/E0053. Multi-time PMXT book replay (S-59s, S-5..20 min) and public prints, per-leg n=5 marginals vs n=1, taker policies at 0.51/0.50 with dated fees, earlier-entry and practical comparisons, passive bounds, 32-class and per-leg prediction metrics, rolling feasibility, ledger checks.
 Forbidden: holdout data (hour files >= 2026-07-01, labels, predictions, H models), live model/config changes, orders.
 Result: see E0053. Open: feature receipt and model completion times; own-order fill/queue data; redemption receipt times; agreed unseen period.
+
+## T0023 - Repository navigation (2026-11-29)
+
+Status: DONE (navigation).
+Scope: [README guide](README.md#start-here), [VS Code Explorer grouping](5min-up-down.code-workspace), and the README entry points identified under T0006.
+Evidence: 38 README links resolve and 12 documented Python entry points compile. The installed VS Code 1.147.0 nesting implementation groups 103 of 122 root Python scripts under `EXPERIMENTS.md`, plus 24 files under configuration parents and 37 under report parents. T0006 tracks reproducibility prerequisites and deployment refit lineage separately.

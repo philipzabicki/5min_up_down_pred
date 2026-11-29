@@ -1,0 +1,15 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.expand": false,
+    "explorer.fileNesting.patterns": {
+      "EXPERIMENTS.md": "analyze_btc_*.py, audit_btc_*.py, benchmark_btc_*.py, btc_sequence_leg_replay.py, build_btc_*.py, continue_btc_*.py, extend_btc_*.py, recover_btc_*.py, regenerate_btc_*.py, run_btc_*.py, smoke_btc_*.py",
+      "*.md": "${capture}.json, ${capture}.csv, ${capture}.svg, ${capture}_manifest.json, ${capture}_summary.csv",
+      "*.json": "${capture}_v*.json",
+      "*_v1.json": "${capture}_v*.json"
+    }
+  }
+}

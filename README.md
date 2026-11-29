@@ -1,10 +1,42 @@
 # 5min Up/Down Prediction
 
-Current audited state: [PROJECT_STATE.md](PROJECT_STATE.md). Use the linked decisions, experiments, tasks and [2026-10-25 audit](docs/PROJECT_STATE_AUDIT_20261025.md) before treating historical workflow descriptions or checkpoint reports as current completion/validation claims.
-
 Experimental machine learning pipeline for predicting whether a crypto candle closes up over a 5-minute horizon, with optional live inference and Polymarket 5-minute up/down market execution.
 
-This repository is research and automation tooling. It can connect to live markets and, through `run.py`, submit real orders when configured to do so. Review the live settings and secrets carefully before running anything that can trade.
+## Start here
+
+| I want to… | Where to look |
+| --- | --- |
+| See what is done, blocked, or unknown | [Project state](PROJECT_STATE.md) · [Tasks](TASKS.md) |
+| Find an experiment by ID | [Experiment register](EXPERIMENTS.md) · [Research protocols](configs/research/) · [BTC reports](reports/btc_preopen/) |
+| Check the rules for BTC research | [Decisions](DECISIONS.md) · [Research contract](docs/BTC_RESEARCH_CONTRACT.md) |
+| Build a dataset or train a model | [Offline workflow](#offline-workflow) · [Active offline profile](configs/active.json) |
+| Find the live entry point or settings | [Live runtime](#live-runtime) · [Runtime assets](configs/runtime/active.json) · [Live profiles](configs/live.json) |
+
+Open [5min-up-down.code-workspace](5min-up-down.code-workspace) with **File → Open Workspace from File** in VS Code. In the Explorer, expand `EXPERIMENTS.md` to see the BTC scripts in the repository root. Reports with matching sidecar filenames and versions of the same JSON protocol are also grouped.
+
+### Recent BTC research
+
+| Study | Start with |
+| --- | --- |
+| E0049 · Source parity, replay resume, and feature readiness | [Control report](reports/btc_preopen/btc_D_parity_resume_readiness_control_20261104.md) |
+| E0050 · n+ series probability inventory | [Inventory manifest](reports/btc_preopen/btc_series_nplus_inventory_20261122_manifest.json) |
+| E0051 · Exact-sequence probability models | [Development report](reports/btc_preopen/btc_sequence_ohlcv_walkforward_20261123.md) · [Saved holdout report](reports/btc_preopen/btc_sequence_ohlcv_holdout_20261123.md) |
+| E0052 · Selecting moments for all-UP or all-DOWN series | [Selection report](reports/btc_preopen/btc_sequence_signal_selection_20261123.md) |
+| E0053 · Sequence-leg forecasts vs n=1 and earlier entry | [Execution report](reports/btc_preopen/btc_sequence_leg_preopen_execution_20261123.md) |
+
+### Repository layout
+
+| Path | What lives there |
+| --- | --- |
+| Repository root | Main entry points such as [fetch_data.py](fetch_data.py), [create_modeling_dataset.py](create_modeling_dataset.py), [train_lgbm.py](train_lgbm.py), and [run.py](run.py), alongside dated BTC research scripts. |
+| [configs/](configs/) | Offline profiles, live settings, runtime manifests, and versioned research protocols. |
+| [features/](features/) and [utils/](utils/) | Feature implementations and shared code for modeling, replay, and live execution. |
+| [scripts/](scripts/) | Follow-up reporting, recovery, and continuation scripts. |
+| [docs/](docs/) and [reports/](reports/) | Contracts, methods, checkpoint history, and saved experiment results. |
+| [tests/](tests/) | Automated checks for the Python code. |
+| `data/` | Local inputs, generated features and models, live logs, and detailed run outputs. Most large artifacts are ignored by Git. The local `ARCHIVED_DATA.md` lists Windows data paths served by the removable `E:` drive. |
+
+`run.py` can submit real orders when the live profile enables them. Review the live settings before running it.
 
 ## What It Does
 
@@ -31,25 +63,9 @@ The experiment uses the supplied current main-model OOF, accepting its existing 
 
 See [the data and timing contract](docs/polymarket_history_contract.md) and [the BTC experiment and loss diagnosis](docs/polymarket_btc_experiment.md). Reproduce focused validation with `python -m unittest discover -s tests -p test_polymarket_history.py` and `python -m unittest discover -s tests -p test_polymarket_adaptation.py`.
 
-New BTC training, calibration, policy, and replay work follows the [BTC research contract](docs/BTC_RESEARCH_CONTRACT.md); active execution checkpoints are tracked in [BTC research status](docs/BTC_RESEARCH_STATUS_20261010.md).
+New BTC training, calibration, policy, and replay work follows the [BTC research contract](docs/BTC_RESEARCH_CONTRACT.md). See the [checkpoint history](docs/BTC_RESEARCH_STATUS_20261010.md) for prior executions and [project state](PROJECT_STATE.md) for the current gates.
 
 For current live decision, book, and order timing fields, see the [live telemetry log guide](docs/live_telemetry.md).
-
-## Repository Layout
-
-| Path | Purpose |
-| --- | --- |
-| `configs/` | Active asset/profile selection and dataset, modeling, indicator-fit, and live profiles. |
-| `configs/runtime/` | Runtime manifest for the active model, trade policy, and live indicator history requirements. |
-| `data/` | Local/generated raw data, modeling datasets, fitted indicators, models, live logs, predictions, simulations, and analysis outputs. Most generated files are ignored by git. |
-| `features/` | Feature builders and technical indicator implementations used by offline and live code. |
-| `tests/` | Unit tests for config loading, features, policies, live helpers, and analysis utilities. |
-| `fetch_data.py` | Fetches raw historical data using the active dataset profile. |
-| `fit_indicators.py` | Runs indicator genetic search and writes fitted indicator JSON artifacts. |
-| `create_modeling_dataset.py` | Builds the final parquet modeling dataset and metadata. |
-| `optimize_lgbm_optuna.py` | Runs Optuna tuning for LightGBM hyperparameters. |
-| `train_lgbm.py` | Trains the final LightGBM model and writes model artifacts. |
-| `run.py` | Runs live prediction plus Polymarket order management. Real order submission is controlled by the active live profile. |
 
 ## Configuration Model
 
@@ -67,7 +83,7 @@ The default scripts are config-driven and generally run without CLI arguments.
 
 ## Setup
 
-The repository declares its Python version in `.python-version`.
+E0053 was run with Python 3.14.5. See the [experiment register](EXPERIMENTS.md) for the environment recorded for a particular run. Dependencies in [requirements.txt](requirements.txt) are unpinned.
 
 ```powershell
 python --version
@@ -159,7 +175,7 @@ This writes parquet, metadata, and preview CSV files under the configured modeli
 6. Optionally tune LightGBM parameters:
 
 ```powershell
-python optimize_lgbm_optuna.py
+python optimize_lgbm_hyperparameters.py
 ```
 
 Use the selected trial to update the final training parameters used by `train_lgbm.py`.
@@ -180,9 +196,9 @@ Useful validation scripts:
 
 ```powershell
 python audit_feature_readiness.py
-python screen_fit_results_stability.py
+python screen_fit_indicator_results.py
 python optimize_trade_policy.py
-python compare_polymarket_chainlink_binance.py
+python compare_data_sources.py
 ```
 
 These scripts write reports under `data/analysis/` or `data/optuna/` depending on the tool.

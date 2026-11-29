@@ -4,6 +4,8 @@ Last audited: 2026-11-03 (Europe/Warsaw).
 Audit commit: the commit introducing this file, `docs: recover canonical project state` (resolve with `git log -1 --format=%H -- PROJECT_STATE.md`; no self-referential hash).
 Audit input HEAD: `29e5b778cc216cf6deb309077b352ab73721c15c` on `audit/btc-dynamic-history-20261020`, upstream `origin/audit/btc-dynamic-history-20261020`. Current task baseline: `b35e2f2584d5f2583a9623f09db09f195d61df5c` on the same branch; E0048 v4 was published before its source replay.
 
+For code, configurations, and saved results, start with the [repository guide](README.md#start-here) and the optional [VS Code workspace](5min-up-down.code-workspace). See [T0023](TASKS.md#t0023---repository-navigation-2026-11-29) for the navigation and entry-point checks.
+
 ## Objective
 
 Predict BTC five-minute Binance-index direction before a Polymarket market opens, then assess official-outcome prediction quality and executable after-fee economics separately. The active BTC economic strategy is buy UP/DOWN at the frozen T-59 execution and hold to official Gamma resolution. The repository also contains ETH/SOL live and general modeling tooling.
@@ -54,7 +56,6 @@ Registers: [DECISIONS](DECISIONS.md), [EXPERIMENTS](EXPERIMENTS.md), [TASKS](TAS
 - T0001 ESN shared-module state is restored after the candidate checkpoint test; suspect test order now passes.
 - T0002 stale test expectations were aligned to the fixed 2-tick code/runtime value; runtime policy was not changed.
 - T0003 fake submit fixture now matches real trader initialization. This was not a real exchange failure.
-- README names absent `optimize_lgbm_optuna.py` and `.python-version`; current optimizer is `optimize_lgbm_hyperparameters.py` (T0006).
 
 ## Blocked
 
