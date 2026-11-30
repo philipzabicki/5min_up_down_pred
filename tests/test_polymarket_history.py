@@ -16,7 +16,8 @@ from utils.polymarket_history import (PRIMARY, SECONDARY, combine_decisions, dow
                                       utc, validate_oos, write_json)
 from utils.polymarket_policy import (BASELINES, backtest, calibrate, chronological_splits, fit_calibrator,
                                      evaluate_walk_forward, optimal_kelly_stake, policy_action)
-from build_polymarket_history import experiment_signature, load_current_oof
+from scripts.research.btc.market import build_polymarket_history
+from scripts.research.btc.market.build_polymarket_history import experiment_signature, load_current_oof
 
 START = pd.Timestamp('2026-03-24T22:10:00Z')
 FEES = {'rate': .25, 'exponent': 2, 'fee_round_decimals': 5, 'min_fee': .00001}
@@ -341,7 +342,8 @@ class HistoricalContractsTests(unittest.TestCase):
     def test_missing_oof_reports_exact_path_without_a_substitute(self):
         with tempfile.TemporaryDirectory() as tmp:
             missing = Path(tmp) / 'current_btc_oof.parquet'
-            with patch('build_polymarket_history.resolve_oof_prediction_output_paths', return_value={'parquet': missing}):
+            with patch.object(build_polymarket_history, 'resolve_oof_prediction_output_paths',
+                              return_value={'parquet': missing}):
                 with self.assertRaises(FileNotFoundError) as error:
                     load_current_oof()
             self.assertIn(str(missing.resolve()), str(error.exception))

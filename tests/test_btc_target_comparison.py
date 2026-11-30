@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from run_btc_target_comparison import (
+from scripts.research.btc.models.run_btc_target_comparison import (
     _assert_portfolio_conservation,
     assert_identical_pair_rows,
     assert_meta_oos_rows,

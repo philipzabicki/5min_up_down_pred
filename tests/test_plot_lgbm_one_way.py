@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-import plot_lgbm_one_way as plot_lgbm_one_way
+from scripts.diagnostics import plot_lgbm_one_way as plot_lgbm_one_way
 from utils.data import (
     TARGET_WEIGHT_COL,
     TARGET_WEIGHT_DECISION_VALUE,

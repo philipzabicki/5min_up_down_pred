@@ -91,7 +91,7 @@ The calendar rule changes coincide with time, market conditions, and a different
 
 ## Reproducibility artifacts
 
-- Analysis extension: [`extend_btc_candidate_attribution_regimes_20261023.py`](../../extend_btc_candidate_attribution_regimes_20261023.py)
+- Analysis extension: [`extend_btc_candidate_attribution_regimes_20261023.py`](../../scripts/research/btc/models/extend_btc_candidate_attribution_regimes_20261023.py)
 - Local output directory: `data/analysis/polymarket/BTC/btc_candidate_settlement_regimes_20261023/`
 - Outputs: `common_settlement_regime_market_table.parquet`; `quality_by_period_regime_target_procedure.csv`; `paired_differences_block_bootstrap.csv`; `target_shift_attribution.csv`; `monthly_diagnostics.csv`; `twap60_weekly_diagnostics.csv`; `fixed_bin_calibration.csv`; `member_seed_auxiliary_metrics.csv`; `execution_coverage.csv`; `analysis_manifest.json`.
 - Inputs: the saved `target_observation_ledger.parquet`, existing 1,143-row `economic_attribution_ledger.parquet`, the row-level calendar assignment ledger, the prior rule audit report, and the frozen candidate-attribution protocol. Input SHA-256 hashes are in the local analysis manifest.

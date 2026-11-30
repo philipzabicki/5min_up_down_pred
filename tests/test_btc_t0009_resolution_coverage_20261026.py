@@ -7,7 +7,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-import run_btc_t0009_resolution_coverage_20261026 as coverage
+from scripts.research.btc.market import run_btc_t0009_resolution_coverage_20261026 as coverage
 
 
 class BtcT0009ResolutionCoverageTests(unittest.TestCase):

@@ -86,7 +86,7 @@ W pierwotnym runnerze `NaT > deadline` zwracało `False`, więc brak czasu przec
 
 ### Gate na zachowanych danych rozwoju
 
-Skrypt [audit_btc_prediction_availability_20261020.py](../../audit_btc_prediction_availability_20261020.py) przeliczył gate na zachowanych artefaktach. Każdy skan Parquet zastosował warunek Arrow `market_start_utc < 2026-07-01T00:00:00Z` przed materializacją. Nie czytano etykiet ewaluacyjnych ani wierszy holdoutu.
+Skrypt [audit_btc_prediction_availability_20261020.py](../../scripts/research/btc/market/audit_btc_prediction_availability_20261020.py) przeliczył gate na zachowanych artefaktach. Każdy skan Parquet zastosował warunek Arrow `market_start_utc < 2026-07-01T00:00:00Z` przed materializacją. Nie czytano etykiet ewaluacyjnych ani wierszy holdoutu.
 
 | Okres | Kandydaci z audytu H | H zaliczone w poprzednim audycie | Dodatkowo odzyskane po niezależnym audycie | Nadal odrzucone przez historię/źródło | Bez dowodu dostępności RAW OOF | Spóźnione |
 |---|---:|---:|---:|---:|---:|---:|

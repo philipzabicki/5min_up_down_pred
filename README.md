@@ -28,13 +28,19 @@ Open [5min-up-down.code-workspace](5min-up-down.code-workspace) with **File → 
 
 | Path | What lives there |
 | --- | --- |
-| Repository root | Main entry points such as [fetch_data.py](fetch_data.py), [create_modeling_dataset.py](create_modeling_dataset.py), [train_lgbm.py](train_lgbm.py), and [run.py](run.py), alongside dated BTC research scripts. |
+| [scripts/pipeline/](scripts/pipeline/) | Data acquisition, source comparison, and offline pipeline orchestration. |
+| [scripts/diagnostics/](scripts/diagnostics/) | Model and indicator plots, indicator-fit screening, and OOF inspection. |
+| [scripts/research/btc/](scripts/research/btc/) | BTC tooling grouped into [markets and replay](scripts/research/btc/market/), [models and features](scripts/research/btc/models/), and [sequence studies](scripts/research/btc/sequences/). |
+| [scripts/recovery/](scripts/recovery/) | Continuation and recovery tools for saved historical runs. |
+| [sources/](sources/) | Binance and Chainlink adapters and OHLCV repair code. |
+| Repository root | [Live entry point](run.py) and scripts referenced by saved protocols, reports, or their imports, including [dataset construction](create_modeling_dataset.py) and [model training](train_lgbm.py). |
 | [configs/](configs/) | Offline profiles, live settings, runtime manifests, and versioned research protocols. |
 | [features/](features/) and [utils/](utils/) | Feature implementations and shared code for modeling, replay, and live execution. |
-| [scripts/](scripts/) | Follow-up reporting, recovery, and continuation scripts. |
 | [docs/](docs/) and [reports/](reports/) | Contracts, methods, checkpoint history, and saved experiment results. |
 | [tests/](tests/) | Automated checks for the Python code. |
 | `data/` | Local inputs, generated features and models, live logs, and detailed run outputs. Most large artifacts are ignored by Git. The local `ARCHIVED_DATA.md` lists Windows data paths served by the removable `E:` drive. |
+
+Run relocated commands as Python modules from the repository root. The examples below use their current locations. Historical reports and protocols record the paths used when they were produced.
 
 `run.py` can submit real orders when the live profile enables them. Review the live settings before running it.
 
@@ -51,7 +57,7 @@ Open [5min-up-down.code-workspace](5min-up-down.code-workspace) with **File → 
 
 The source BTC model and its training target remain unchanged. A separate retrospective experiment tests whether contemporaneous Kacho book prices and sizes add settlement-prediction value beyond that source OOF, then compares their fixed-$5 after-fee economics.
 
-Run `python build_polymarket_history.py` from the repository root. The default `EXPERIMENT_MODE='market_value'` verifies the existing source run and its pinned inputs, uses identical common Kacho market coverage, compares market-only and OOF-augmented second-layer models, and evaluates delayed execution with fixed $5 stakes and continuous $100 portfolios. Results are written to a fingerprinted run and appended to the experiment report. Set the editable constant to `loss_diagnosis` for the preserved loss analysis or `rebuild_history` for source discovery/ingestion. Source availability latencies (0/1/2 seconds) and additional execution delays (0/1/2 seconds) are file constants. No mode retrains the source BTC model or writes runtime trading configuration.
+Run `python -m scripts.research.btc.market.build_polymarket_history` from the repository root. The default `EXPERIMENT_MODE='market_value'` verifies the existing source run and its pinned inputs, uses identical common Kacho market coverage, compares market-only and OOF-augmented second-layer models, and evaluates delayed execution with fixed $5 stakes and continuous $100 portfolios. Results are written to a fingerprinted run and appended to the experiment report. Set the editable constant to `loss_diagnosis` for the preserved loss analysis or `rebuild_history` for source discovery/ingestion. Source availability latencies (0/1/2 seconds) and additional execution delays (0/1/2 seconds) are file constants. No mode retrains the source BTC model or writes runtime trading configuration.
 
 - `data/raw/polymarket/`: provider originals, resumable downloads, manifests with checksums, cached official Gamma metadata.
 - `data/datasets/polymarket/BTC/runs/`: canonical markets, batch-normalized quotes, OOF-based counterfactual policy datasets and separate secondary token snapshots, keyed by input/code fingerprint.
@@ -145,7 +151,7 @@ Before live execution, confirm `configs/live.json` has the intended `polymarket_
 2. Fetch raw data:
 
 ```powershell
-python fetch_data.py
+python -m scripts.pipeline.fetch_data
 ```
 
 3. Fit indicator configurations. This is an expensive search step:
@@ -196,9 +202,9 @@ Useful validation scripts:
 
 ```powershell
 python audit_feature_readiness.py
-python screen_fit_indicator_results.py
+python -m scripts.diagnostics.screen_fit_indicator_results
 python optimize_trade_policy.py
-python compare_data_sources.py
+python -m scripts.pipeline.compare_data_sources
 ```
 
 These scripts write reports under `data/analysis/` or `data/optuna/` depending on the tool.

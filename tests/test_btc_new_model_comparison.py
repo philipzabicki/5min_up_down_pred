@@ -2,7 +2,7 @@ import unittest
 
 import pandas as pd
 
-from run_btc_new_model_comparison import (
+from scripts.research.btc.models.run_btc_new_model_comparison import (
     align_new_oof_to_markets,
     purge_training_by_label_availability,
 )

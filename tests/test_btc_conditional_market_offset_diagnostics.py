@@ -4,7 +4,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import run_btc_conditional_market_offset_diagnostics_20261018 as diagnostic
+from scripts.research.btc.market import run_btc_conditional_market_offset_diagnostics_20261018 as diagnostic
 import run_btc_preopen_economic_replay as economic_replay
 
 

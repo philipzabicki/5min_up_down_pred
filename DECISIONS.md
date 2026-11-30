@@ -298,3 +298,9 @@ Source: user instruction `BTC_INSTRUKCJA_SEKWENCJE_I_WEJSCIA_PREOPEN.md` (2026-1
 Supersedes: nothing; D0028/D0029 models, rules and results are unchanged.
 Decision: per target market S use P(UP_j) = sum of E0051 n=5 class probabilities with bit j set from the anchor T = S - 5j min (same stage only; first market = least significant bit) against the n=1 P(UP) at S-60s; raw vectors only. Taker entry at S-59s (and S-5/10/15/20 min where the same forecast is ready), $5 notional, full fill within limit 0.51 (0.50 variant), dated taker fee from the v2 registry, side with the largest positive P - effective cost (margin 0; 0.005 sensitivity), each leg settled independently; passive post-only bids scored only as lower/upper fill bounds from L2 + public prints; paired 3-day UTC-day block bootstrap; rolling payout only as a feasibility control. Development F1/F2 only; no hour file, label, prediction or model from 2026-07-01 onward.
 Consequences: historical development diagnostic on nominal clocks; no live model/config change, order, or holdout use. A forward test needs documented feature-receipt/model-completion, order acknowledgement/fill and redemption times plus agreed unseen boundaries.
+
+## D0031 - Group workflow code by purpose
+
+Status: ACTIVE for T0024. Date: 2026-11-30.
+Decision: Place movable and new command code under `scripts/pipeline/`, `scripts/diagnostics/`, `scripts/research/btc/`, or `scripts/recovery/`. Keep the Binance and Chainlink adapters and their OHLCV repair code together under `sources/`. Run the moved commands as Python modules from the repository root.
+Reproducibility: Retain code paths and bytes referenced by frozen research, including imports required by the retained entry points. Keep frozen protocols, recorded data and output locations, and archive junctions at their recorded paths. Descriptive references in historical outputs refer to the source revision that produced them.

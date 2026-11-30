@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-import build_btc_preopen_model_update_report as report
+from scripts.research.btc.models import build_btc_preopen_model_update_report as report
 import run_btc_preopen_signal_diagnostic as diagnostic
 
 

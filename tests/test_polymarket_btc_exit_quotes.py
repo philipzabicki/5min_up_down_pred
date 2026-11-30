@@ -8,7 +8,7 @@ import pandas as pd
 
 from utils import polymarket_btc_exit_quotes as exit_quotes
 from utils import polymarket_btc5m_fee_rules as fee_rules
-from run_btc_historical_policy_study import _simulate_exit_portfolio
+from scripts.research.btc.market.run_btc_historical_policy_study import _simulate_exit_portfolio
 
 
 class PolymarketBtcExitQuoteTests(unittest.TestCase):

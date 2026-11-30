@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-import run_btc_m1_correction_shrinkage_20261018 as experiment
+from scripts.research.btc.models import run_btc_m1_correction_shrinkage_20261018 as experiment
 import run_btc_conditional_market_offset_20261018 as offset_source
 import run_btc_preopen_t59_reassessment as replay
 

@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.report_btc_e0039_accounts_20261028 import (
+from scripts.research.btc.models.report_btc_e0039_accounts_20261028 import (
     coverage_aware_pnl,
     decision_month_pnl,
     parse_time,

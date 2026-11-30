@@ -1,14 +1,31 @@
 import json
+import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
-import run_deployment_pipeline as pipeline
+from scripts.pipeline import run_deployment_pipeline as pipeline
 
 
 class RunDeploymentPipelineFeatureSelectionTests(unittest.TestCase):
+    def test_pipeline_launches_relocated_steps_from_repository_root(self):
+        steps = dict(pipeline.validate_pipeline_steps(pipeline.PIPELINE_STEPS))
+        self.assertEqual(
+            steps["fetch_data.py"], pipeline.PROJECT_ROOT / "scripts/pipeline/fetch_data.py"
+        )
+        self.assertEqual(
+            steps["plot_lgbm_one_way.py"],
+            pipeline.PROJECT_ROOT / "scripts/diagnostics/plot_lgbm_one_way.py",
+        )
+        with mock.patch.object(
+            pipeline.subprocess, "run", return_value=mock.Mock(returncode=0)
+        ) as run:
+            pipeline.run_step("BTC", "fetch_data.py", steps["fetch_data.py"])
+        self.assertEqual(run.call_args.args[0], [sys.executable, "-m", "scripts.pipeline.fetch_data"])
+        self.assertEqual(run.call_args.kwargs["cwd"], pipeline.PROJECT_ROOT)
+
     def test_update_modeling_feature_selection_sets_artifact_and_float64(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             project_root = Path(tmpdir)

@@ -8,9 +8,9 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-import data.raw_ohlcv_repair as raw_ohlcv_repair
+import sources.raw_ohlcv_repair as raw_ohlcv_repair
 from create_modeling_dataset import build_dataset_from_settings
-from data.binance_sources import (
+from sources.binance_sources import (
     _clean_ohlcv_df,
     _auxiliary_ohlc_cols,
     _merge_price_and_volume_frames,
@@ -471,8 +471,9 @@ class BasisPremiumFeatureTests(unittest.TestCase):
             fitted_return_means.append(float((base["Close"] - base["Open"]).mean()))
             return original_builder(df, gap_mask, histogram_bins, rng, *args, **kwargs)
 
-        with mock.patch(
-                "data.raw_ohlcv_repair._build_distribution_samplers",
+        with mock.patch.object(
+                raw_ohlcv_repair,
+                "_build_distribution_samplers",
                 side_effect=record_sampler_fit,
         ):
             _repair_hybrid_source_frame(
