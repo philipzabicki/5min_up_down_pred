@@ -304,3 +304,9 @@ Consequences: historical development diagnostic on nominal clocks; no live model
 Status: ACTIVE for T0024. Date: 2026-11-30.
 Decision: Place movable and new command code under `scripts/pipeline/`, `scripts/diagnostics/`, `scripts/research/btc/`, or `scripts/recovery/`. Keep the Binance and Chainlink adapters and their OHLCV repair code together under `sources/`. Run the moved commands as Python modules from the repository root.
 Reproducibility: Retain code paths and bytes referenced by frozen research, including imports required by the retained entry points. Keep frozen protocols, recorded data and output locations, and archive junctions at their recorded paths. Descriptive references in historical outputs refer to the source revision that produced them.
+
+## D0032 - Client context for project reviews
+
+Status: ACTIVE. Date: 2026-12-16. Source: explicit user clarification during T0025.
+
+The project is being developed for a client outside Polish jurisdiction. Do not infer the client's location from the developer's language, workstation or time zone. Omit recurring Poland-specific availability warnings from routine project reviews. If a concrete operation depends on eligibility, assess it using the actual client and operating context. No specific country, account approval or trading authorization was supplied. Research and execution gates remain unchanged.

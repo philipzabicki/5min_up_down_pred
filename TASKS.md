@@ -354,3 +354,15 @@ Status: DONE (workflow and source layout).
 Scope: D0031. Move 31 commands out of the root, group five existing `scripts/` files with the related code, and move three shared adapters and repair modules from `data/` into `sources/`. The root Python file count goes from 122 to 91. The [repository guide](README.md#repository-layout) lists the current locations and invocation style.
 Acceptance: all moved modules resolve from the repository root, the deployment pipeline finds and launches its relocated stages, and retained root code, frozen protocols, and saved data paths match the pre-move checkout. This task covers filesystem layout and entry points. Research execution and live operation remain outside its scope.
 Evidence: all 309 tracked Python files compile and all 39 moved module names resolve. Verified the 91 retained root files and tracked configurations against `94af62b`. All 116 tests and four subtests in the updated test modules passed, including the new mocked deployment invocation check. With the same Python 3.14.5 validation environment in comparable isolated checkouts, the full pytest run went from 844 to 845 passing tests. The same 23 failures and one collection error occurred before and after, with 225 subtests passing in both runs. The post-move tree and path list are local outputs under `data/analysis/repository_inventory_20261130/`.
+
+## T0025 - BTC research and Polymarket platform review (2026-12-16)
+
+Status: DONE for review only. Client context recorded in D0032.
+Scope: compare saved BTC research, decision timing and runtime code with the current market rules, NEX and Protocol V2 documentation and relevant local publications.
+Evidence: [review and proposed work](reports/btc_preopen/btc_polymarket_review_20261216.md). The six E0053 code hashes and protocol hash match its manifest. Five focused test modules passed (30 tests and five subtests). Synthetic checks reproduced E0053 decision dependence on the execution book, V2 ID selection errors and a trade-state regression. No protected data, model run, acquisition, pilot or trade.
+
+## T0026 - Separate taker intent from execution in a new offline diagnostic
+
+Status: PROPOSED following T0025. No run authorized. Preserve E0053 and D0030.
+Scope: synthetic checks under D0003/D0018 first. Use the existing two-step accounting path as a reference. A historical comparison needs its own preregistered scope and evidence of both snapshots.
+Acceptance: given identical T-60 inputs, altering T-59 depth, price, validity or later outcome never changes intent, side, requested size or limit. Distinguish missing execution evidence, no order, an unfilled order and a fill. Test empty and all-unfilled ledgers, partial FAK and full-only execution separately. Report coverage before interpreting any comparison. Keep E0041, historical fee rules and all data gates unchanged.

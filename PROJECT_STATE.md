@@ -1,5 +1,9 @@
 # PROJECT STATE
 
+**Client context ([D0032](DECISIONS.md#d0032---client-context-for-project-reviews), 2026-12-16).** The client is outside Polish jurisdiction. Do not infer their location from the developer's locale or repeat Poland-specific warnings during ordinary research and code reviews.
+
+**Latest scoped review ([T0025](reports/btc_preopen/btc_polymarket_review_20261216.md), 2026-12-16).** E0053 uses the execution book to determine taker intent. Its PnL describes a snapshot diagnostic only. The existing runtime also needs Protocol V2 market routing and NEX trade-state checks. The recommended first change is an offline decision/execution separation test. E0037 remains FAILED, T0009 BLOCKED, E0048 PARTIAL and E0041 HOLDOUT_NOT_RUN. No new evaluation or activation.
+
 Last audited: 2026-11-03 (Europe/Warsaw).
 Audit commit: the commit introducing this file, `docs: recover canonical project state` (resolve with `git log -1 --format=%H -- PROJECT_STATE.md`; no self-referential hash).
 Audit input HEAD: `29e5b778cc216cf6deb309077b352ab73721c15c` on `audit/btc-dynamic-history-20261020`, upstream `origin/audit/btc-dynamic-history-20261020`. Current task baseline: `b35e2f2584d5f2583a9623f09db09f195d61df5c` on the same branch; E0048 v4 was published before its source replay.
