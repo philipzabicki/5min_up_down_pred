@@ -310,3 +310,9 @@ Reproducibility: Retain code paths and bytes referenced by frozen research, incl
 Status: ACTIVE. Date: 2026-12-16. Source: explicit user clarification during T0025.
 
 The project is being developed for a client outside Polish jurisdiction. Do not infer the client's location from the developer's language, workstation or time zone. Omit recurring Poland-specific availability warnings from routine project reviews. If a concrete operation depends on eligibility, assess it using the actual client and operating context. No specific country, account approval or trading authorization was supplied. Research and execution gates remain unchanged.
+
+## D0033 - BTC offline work after NEX
+
+Status: ACTIVE. Date: 2026-12-16. Source: user acceptance of T0025 with lightweight work only.
+
+The [task table](TASKS.md#plan-btc-po-nex) fixes the expected outcomes for T0026–T0030 before implementation. Keep the original expectations and record verified results separately. Scope covers offline code, synthetic regression tests and research design. T0028 remains gated on source parity, coverage, provenance and an approved scope. T0030 depends on evidence from the earlier work. No change to D0001–D0032, frozen experiments, live settings or authorizations. No historical run, training, pilot or trade.
