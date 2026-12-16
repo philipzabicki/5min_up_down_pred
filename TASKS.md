@@ -8,7 +8,7 @@ Plan przyjęty 16 grudnia 2026 po [przeglądzie T0025](reports/btc_preopen/btc_p
 
 | Priorytet | Zadanie | Oczekiwany efekt (zamrożony) | Wynik wykonania |
 |---|---|---|---|
-| P0 | T0026 · Rozdzielić decyzję T−60 i wykonanie T−59 w symulatorze. | Późniejsze dane nie zmieniają decyzji. Symulator rozróżnia brak danych, brak zlecenia i stopień wykonania. | |
+| P0 | T0026 · Rozdzielić decyzję T−60 i wykonanie T−59 w symulatorze. | Późniejsze dane nie zmieniają decyzji. Symulator rozróżnia brak danych, brak zlecenia i stopień wykonania. | [7 testów](tests/test_btc_taker_timing.py) przeszło. Zmiana ceny, głębokości, kompletności lub wyniku zachowała stronę, kwotę i limit. Rozróżniono FAK, FOK i brak danych. |
 | P0 | T0027 · Dostosować integrację do NEX i Protocol V2. | Na wiadomościach testowych wybieramy właściwe ID i wynik, odrzucamy niespójny arkusz i liczymy każdą realizację raz. | |
 | P1 | T0028 · Sprawdzić odporność D na selektywne niewykonanie zleceń po spełnieniu warunków badania. | Znamy wpływ pominiętych wygranych na saldo, obsunięcie i zdolność finansowania kolejnych zakupów. | |
 | P1 | T0029 · Zaprojektować badanie dodatkowej wartości prognozy BTC przy TWAP60. | Przed analizą mamy jedno porównanie względem wyceny rynku, kryterium sukcesu i regułę zakończenia. | |
@@ -375,6 +375,7 @@ Evidence: [review and proposed work](reports/btc_preopen/btc_polymarket_review_2
 
 ## T0026 - Separate taker intent from execution in a new offline diagnostic
 
-Status: IN PROGRESS under D0033, synthetic checks only. Preserve E0053 and D0030.
+Status: DONE for the synthetic diagnostic under D0033. E0053 and D0030 preserved.
 Scope: synthetic checks under D0003/D0018 first. Use the existing two-step accounting path as a reference. A historical comparison needs its own preregistered scope and evidence of both snapshots.
 Acceptance: given identical T-60 inputs, altering T-59 depth, price, validity or later outcome never changes intent, side, requested size or limit. Distinguish missing execution evidence, no order, an unfilled order and a fill. Test empty and all-unfilled ledgers, partial FAK and full-only execution separately. Report coverage before interpreting any comparison. Keep E0041, historical fee rules and all data gates unchanged.
+Evidence: [offline simulator](scripts/research/btc/sequences/taker_timing.py) and [fixture tests](tests/test_btc_taker_timing.py). The T0025 price swap now preserves UP, $5 and 0.51. At a 0.50 ask with two available shares and the rest above the limit, FOK debits zero and FAK debits $1.035 including the dated cash fee. Incomplete depth is a marked best-ask proxy. The caller must attest continuity and give separate as-of, source, receipt and forecast-ready times. No archive reconstruction or estimate of real fill probability.
