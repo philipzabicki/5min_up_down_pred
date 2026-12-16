@@ -2,7 +2,7 @@
 
 **Client context ([D0032](DECISIONS.md#d0032---client-context-for-project-reviews), 2026-12-16).** The client is outside Polish jurisdiction. Do not infer their location from the developer's locale or repeat Poland-specific warnings during ordinary research and code reviews.
 
-**Latest scoped review ([T0025](reports/btc_preopen/btc_polymarket_review_20261216.md), 2026-12-16).** E0053 uses the execution book to determine taker intent. Its PnL describes a snapshot diagnostic only. The existing runtime also needs Protocol V2 market routing and NEX trade-state checks. The recommended first change is an offline decision/execution separation test. E0037 remains FAILED, T0009 BLOCKED, E0048 PARTIAL and E0041 HOLDOUT_NOT_RUN. No new evaluation or activation.
+**[BTC plan after NEX](TASKS.md#plan-btc-po-nex), 2026-12-16 (D0033).** Expected outcomes frozen at `3a43d0e`. T0026 separates intent from execution in a new offline simulator (`cc92edd`). T0027 adds a separate V1/V2 and NEX message adapter (`8614339`). The [T0025 findings](reports/btc_preopen/btc_polymarket_review_20261216.md) still apply to the pinned runtime and the original E0053 snapshot diagnostic. [T0029/E0054](reports/btc_preopen/btc_twap60_design_20261216.md) is a study design only. T0028 remains blocked and T0030 deferred. E0037 remains FAILED, T0009 BLOCKED, E0048 PARTIAL and E0041 HOLDOUT_NOT_RUN. No new evaluation or activation.
 
 Last audited: 2026-11-03 (Europe/Warsaw).
 Audit commit: the commit introducing this file, `docs: recover canonical project state` (resolve with `git log -1 --format=%H -- PROJECT_STATE.md`; no self-referential hash).

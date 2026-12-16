@@ -1114,3 +1114,10 @@ Development-only support inventory for the separate n+ series study (D0027) is c
 - Pre-registered protocol (07ba712), multi-time PMXT book replay, taker/passive policies, paired bootstrap and rolling feasibility completed on development F1/F2; see EXPERIMENTS.md E0053 and `reports/btc_preopen/btc_sequence_leg_preopen_execution_20261123*`.
 - Hour files from 2026-07-01, holdout labels, predictions and H models not opened.
 - Next resumable step: none required. A forward test needs documented clocks, own-order fill data, redemption times and agreed unseen boundaries.
+
+## T0026–T0030 / D0033 - Offline checkpoint - 2026-12-16
+
+- The [accepted plan](../TASKS.md#plan-btc-po-nex) preserves expected outcomes from `3a43d0e`. T0026 and T0027 pass synthetic checks. E0053, historical fee rules and runtime artifacts remain unchanged.
+- [E0054](../reports/btc_preopen/btc_twap60_design_20261216.md) specifies one proposed TWAP60 comparison. T0028 has a synthetic accounting control only. T0030 remains deferred.
+- Validation on Python 3.14.5 covered 13 focused modules with 113 passing tests, 13 passing subtests and three existing pandas deprecation warnings. The isolated test paths supplied websocket-client 1.9.2, tindicators 0.9.12 and polymarket-client 0.24.0. Full suite NOT_VERIFIED_IN_THIS_AUDIT.
+- Next evidence needed for T0028 is documented in [E0049](../reports/btc_preopen/btc_D_parity_resume_readiness_control_20261104.md). For E0054, settle provenance, prospective boundaries and collection eligibility before any run. No protected read, training, historical replay, pilot, live configuration change or order.

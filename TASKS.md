@@ -4,14 +4,14 @@ Recovered 2026-10-25 at `cf885b0`. These are observed gaps, not authorization to
 
 ## Plan BTC po NEX
 
-Plan przyjęty 16 grudnia 2026 po [przeglądzie T0025](reports/btc_preopen/btc_polymarket_review_20261216.md). Zgodnie z [D0033](DECISIONS.md#d0033---btc-offline-work-after-nex) zachowujemy treść oczekiwanych efektów z pierwszej wersji tabeli. Wynik wpisujemy po weryfikacji zadania. Puste pole oznacza, że wyniku jeszcze nie ma.
+Plan przyjęty 16 grudnia 2026 po [przeglądzie T0025](reports/btc_preopen/btc_polymarket_review_20261216.md). Zgodnie z [D0033](DECISIONS.md#d0033---btc-offline-work-after-nex) zachowujemy treść oczekiwanych efektów z pierwszej wersji tabeli (`3a43d0e`). Wynik wpisujemy po weryfikacji zadania. Puste pole oznacza, że wyniku jeszcze nie ma.
 
 | Priorytet | Zadanie | Oczekiwany efekt (zamrożony) | Wynik wykonania |
 |---|---|---|---|
 | P0 | T0026 · Rozdzielić decyzję T−60 i wykonanie T−59 w symulatorze. | Późniejsze dane nie zmieniają decyzji. Symulator rozróżnia brak danych, brak zlecenia i stopień wykonania. | [7 testów](tests/test_btc_taker_timing.py) przeszło. Zmiana ceny, głębokości, kompletności lub wyniku zachowała stronę, kwotę i limit. Rozróżniono FAK, FOK i brak danych. |
 | P0 | T0027 · Dostosować integrację do NEX i Protocol V2. | Na wiadomościach testowych wybieramy właściwe ID i wynik, odrzucamy niespójny arkusz i liczymy każdą realizację raz. | [12 testów offline](tests/test_polymarket_nex.py) przeszło, w tym porównanie z SDK 0.24.0. Luka blokuje wycenę. Dwie realizacje pozostają dwiema po zmianie hasha potwierdzenia. |
 | P1 | T0028 · Sprawdzić odporność D na selektywne niewykonanie zleceń po spełnieniu warunków badania. | Znamy wpływ pominiętych wygranych na saldo, obsunięcie i zdolność finansowania kolejnych zakupów. | |
-| P1 | T0029 · Zaprojektować badanie dodatkowej wartości prognozy BTC przy TWAP60. | Przed analizą mamy jedno porównanie względem wyceny rynku, kryterium sukcesu i regułę zakończenia. | |
+| P1 | T0029 · Zaprojektować badanie dodatkowej wartości prognozy BTC przy TWAP60. | Przed analizą mamy jedno porównanie względem wyceny rynku, kryterium sukcesu i regułę zakończenia. | [Projekt E0054](reports/btc_preopen/btc_twap60_design_20261216.md) ustala porównanie M1−M0, próg poprawy i jedną ocenę po 240 dniach. Przeszły 3 testy reguł. Badania nie uruchomiono. |
 | P2 | T0030 · Wrócić do sekwencji i pasywnej egzekucji, jeśli uzasadnią to wcześniejsze badania. | Wiemy, czy sekwencje poprawiają prognozę pojedynczego okna i czy zlecenia pasywne poprawiają wynik po kosztach. | |
 
 ## Superseded continuation plan - 2026-10-25
@@ -387,3 +387,17 @@ Status: DONE for the offline acceptance criteria under D0033. Live integration N
 The [adapter](utils/polymarket_nex.py) follows [Gamma version routing](https://docs.polymarket.com/migrate/polymarket-v2/api-integrations), [market feed sequencing](https://docs.polymarket.com/nex/market-feed-sequencing) and [NEX settlement groups](https://docs.polymarket.com/nex/trading-reference). It rejects ambiguous IDs, requires the matching final status and binary payouts, separates collateral from share minima and refuses legacy CTF redemption for V2. The two-token check requires matching native ladders and cursors. A nonempty hash needs a verifier supplied by the caller. Missing snapshots require resubscription by the transport. Trade groups retain the latest accepted status and one record per maker order. Missing breakdowns stay unknown. Neither match nor confirmation credits a cash account.
 
 Evidence: [12 tests](tests/test_polymarket_nex.py), including offline decoding with [polymarket-client](https://docs.polymarket.com/migrate/polymarket-v2/sdk-integrations) 0.24.0 installed in an isolated directory. The SDK comparison is optional when that package is absent. The focused run including existing trade, fee and redemption regressions passed 41 tests. No network subscription, signature, approval, transaction or account reconciliation. D0031 preserves the runtime and original monitor pinned in the [artifact manifest](reports/btc_preopen/artifact_manifest.json) and the original Gamma functions pinned in [policy.json](reports/btc_preopen/policy.json). They still have the T0025 limitations. A deployment needs a separate integration and verified order, balance and Router redemption paths.
+
+## T0028 - D sensitivity to selectively missed winning orders
+
+Status: BLOCKED. The [E0049 review](reports/btc_preopen/btc_D_parity_resume_readiness_control_20261104.md) still applies. Source parity, coverage, fitted provenance, historical readiness and budget remain unresolved. No approved historical sensitivity run.
+
+Preparation: [three-market synthetic control and proposed method](reports/btc_preopen/btc_twap60_design_20261216.md#t0028--przygotowanie-kontroli-pominiętych-wykonań). Test all six cash paths from the beginning with each exclusion. A synthetic accounting check cannot establish a result for D.
+
+## T0029 - Design the TWAP60 market versus market plus BTC comparison
+
+Status: DONE for design only. [E0054 proposal](reports/btc_preopen/btc_twap60_design_20261216.md) and [three rule tests](tests/test_btc_twap60_protocol.py). No sample accessed, date interval approved or collection started.
+
+## T0030 - Revisit sequences and passive execution
+
+Status: DEFERRED. Reconsider after evidence of incremental prediction quality and robust executable economics. Require separate preregistration, credible own-order execution and queue evidence for passive fills, and a matched single-window comparator. Retain the E0053 passive bounds.

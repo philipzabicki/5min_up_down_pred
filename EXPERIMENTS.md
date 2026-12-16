@@ -916,3 +916,9 @@ Runtime: replay 1,171 s, analysis 144 s, Python 3.14.5, LightGBM 4.7.0.
 Validation: `tests/test_btc_sequence_leg_preopen.py` 3/3 (new), plus `tests/test_btc_sequence_eval.py`, `tests/test_btc_sequence_ohlcv.py`, `tests/test_btc_series_nplus.py` PASS (26 total); full suite NOT_VERIFIED_IN_THIS_AUDIT.
 
 Interpretation follow-up (2026-12-16, [T0025](reports/btc_preopen/btc_polymarket_review_20261216.md)). The registered E0053 taker rule uses the entry-time book for both the order decision and execution, while recording submission one second earlier. Changing only that book in a synthetic example changed `filled/up` to `no_order` with zero timestamp violations in both cases. Treat the reported taker economics as conditional on the observed entry snapshot. They cannot establish D0003-compliant T-60 decisions. The size and sign of any PnL difference are UNKNOWN. No historical results were recomputed or replaced. The separate prediction metrics are unaffected by this specific issue.
+
+## E0054 - Market versus market plus BTC for TWAP60
+
+Status: DESIGN ONLY, NOT RUN. 2026-12-16. [T0029](TASKS.md#plan-btc-po-nex), D0033. The [proposed protocol](reports/btc_preopen/btc_twap60_design_20261216.md) compares one RAW BASE70 forecast added to calibrated market prices against market prices alone on identical BTC five-minute opportunities. Primary paired log loss, one final look, minimum improvement 0.0005, 240 calendar days and 24 hours for remaining labels. These are design choices pending approval of a new window, source and model identities, exposure record and scope. No change to D0009 or D0017.
+
+Validation: [three synthetic tests](tests/test_btc_twap60_protocol.py) for availability, coverage and the interval decision rule. No estimated TWAP60 performance, prospective power validation, fitting, protected data, pilot or trade.
